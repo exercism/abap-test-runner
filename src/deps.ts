@@ -18,6 +18,7 @@ export function copyDeps(target: string) {
   execSync(`cp -r open-abap-core/src/ddic/dtel/timestamp* ${target}/`, {stdio: 'pipe'});
   execSync(`cp -r open-abap-core/src/ddic/dtel/sy* ${target}/`, {stdio: 'pipe'});
   execSync(`cp -r open-abap-core/src/ddic/dtel/int1* ${target}/`, {stdio: 'pipe'});
+  execSync(`cp -r open-abap-core/src/ddic/dtel/progname* ${target}/`, {stdio: 'pipe'});
   execSync(`cp -r open-abap-core/src/ddic/dtel/sotr_conc* ${target}/`, {stdio: 'pipe'});
   execSync(`cp -r open-abap-core/src/ddic/doma/char30* ${target}/`, {stdio: 'pipe'});
   execSync(`cp -r open-abap-core/src/ddic/_deprecated/dtel/char30* ${target}/`, {stdio: 'pipe'});
