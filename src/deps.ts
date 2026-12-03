@@ -5,6 +5,7 @@ export function copyDeps(target: string) {
   execSync(`cp extra/* ${target}/`, {stdio: 'pipe'});
 
   execSync(`cp open-abap-core/src/unit/*.clas*.abap ${target}/`, {stdio: 'pipe'});
+  execSync(`cp open-abap-core/src/unit/*.intf.abap ${target}/`, {stdio: 'pipe'});
   execSync(`cp open-abap-core/src/exceptions/* ${target}/`, {stdio: 'pipe'});
   execSync(`cp open-abap-core/src/rtti/* ${target}/`, {stdio: 'pipe'});
   execSync(`cp open-abap-core/src/abap/abap.type.abap ${target}/`, {stdio: 'pipe'});
