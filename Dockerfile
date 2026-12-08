@@ -2,6 +2,8 @@ FROM node:lts-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2
 
 # Note: The docker container is run without network access
 ENV NO_UPDATE_NOTIFIER=true
+# Run the abaplint commands from the test runner's own node_modules/.bin, so the
+# versions pinned in package-lock.json are used and never a mismatched global install
 ENV PATH=/opt/test-runner/node_modules/.bin:$PATH
 
 WORKDIR /opt/test-runner
