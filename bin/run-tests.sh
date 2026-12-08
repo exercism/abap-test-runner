@@ -26,12 +26,10 @@ for test_dir in tests/*; do
     for file in "${results_file_path}" "${expected_results_file_path}"; do
         sed 's/[0-9]\+ files added from source/N files added from source/' "${file}" > "${file}.clean"
     done
-    diff "${results_file_path}.clean" "${expected_results_file_path}.clean"
-    rm "${results_file_path}.clean" "${expected_results_file_path}.clean"
-
-    if [ $? -ne 0 ]; then
+    if ! diff "${results_file_path}.clean" "${expected_results_file_path}.clean"; then
         exit_code=1
     fi
+    rm "${results_file_path}.clean" "${expected_results_file_path}.clean"
 done
 
 exit "${exit_code}"
