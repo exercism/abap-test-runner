@@ -16,7 +16,7 @@
     "abap-test-runner": "bin/run.sh"
   },
   "scripts": {
-    "build": "tsc --outDir ./dist && node dist/src/abaplint_config.js && git clone --depth=1 https://github.com/open-abap/open-abap-core || true",
+    "build": "tsc --outDir ./dist && node dist/src/abaplint_config.js && git init -q open-abap-core && git -C open-abap-core fetch -q --depth=1 https://github.com/open-abap/open-abap-core $npm_package_config_open_abap_core && git -C open-abap-core checkout -q FETCH_HEAD",
     "test": "npm run build && mocha"
   },
   "mocha": {
@@ -39,5 +39,8 @@
     "source-map-support": "^0.5.21",
     "typescript": "^5.9.3",
     "@types/node": "^24.13.3"
+  },
+  "config": {
+    "open_abap_core": "ae1841ae6d440446830165fd70474013305f7dfc"
   }
 }
