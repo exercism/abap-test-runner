@@ -26,10 +26,10 @@
     "require": "source-map-support/register"
   },
   "dependencies": {
-    "@abaplint/transpiler-cli": "^2.13.50",
-    "@abaplint/transpiler": "^2.13.50",
-    "@abaplint/cli": "^2.120.18",
-    "@abaplint/runtime": "^2.13.50"
+    "@abaplint/transpiler-cli": "^2.14.42",
+    "@abaplint/transpiler": "^2.14.42",
+    "@abaplint/cli": "^2.120.129",
+    "@abaplint/runtime": "^2.14.42"
   },
   "devDependencies": {
     "@types/chai": "^4.3.20",
