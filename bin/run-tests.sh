@@ -24,7 +24,7 @@ for test_dir in tests/*; do
 
     echo "${test_dir_name}: comparing results.json to expected_results.json"
     for file in "${results_file_path}" "${expected_results_file_path}"; do
-        sed 's/[0-9]\+ files added from source/N files added from source/' "${file}" > "${file}.clean"
+        sed -e 's/[0-9]\+ files added from source/N files added from source/' -e 's#file://[^" ]*exercism-abap-runner-[A-Za-z0-9]*#file://TMPDIR#g' "${file}" > "${file}.clean"
     done
     if ! diff "${results_file_path}.clean" "${expected_results_file_path}.clean"; then
         exit_code=1

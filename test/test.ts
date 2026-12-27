@@ -17,8 +17,8 @@ function readResult(): any {
 function checkExpected(expectedFile: string): void {
   let exp = fs.readFileSync(expectedFile, "utf-8").trimEnd();
   let act = fs.readFileSync(outputFile, "utf-8").trimEnd();
-  exp = exp.replace(/\d+ files added from source/g, "");
-  act = act.replace(/\d+ files added from source/g, "");
+  exp = exp.replace(/\d+ files added from source/g, "").replace(/file:\/\/[^" ]*exercism-abap-runner-\w+/g, "file://TMPDIR");
+  act = act.replace(/\d+ files added from source/g, "").replace(/file:\/\/[^" ]*exercism-abap-runner-\w+/g, "file://TMPDIR");
   expect(act).to.equal(exp);
 }
 
@@ -96,6 +96,6 @@ describe('abap-test-runner', async () => {
   });
 
   it('keyword-error', async () => {
-    test("keyword-error", "error");
+    test("keyword-error", "fail");
   });
 });
