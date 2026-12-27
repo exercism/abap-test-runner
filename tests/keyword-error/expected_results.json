@@ -1,1 +1,1 @@
-{"version":2,"status":"error","tests":[],"message":"SyntaxError: Unexpected strict mode reserved word"}
+{"version":2,"status":"fail","tests":[{"name":"TEST","status":"fail","message":"Expected '3', got '0'"}]}
